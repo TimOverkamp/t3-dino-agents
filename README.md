@@ -12,7 +12,7 @@
 | `Claude` | `Antigravity` | `Pi` | `Everything else` |
 | Librarian with a stack of books | Hovering at a floating laptop | Club-tailing a sparky gadget | Tiny arms, steady hustle |
 
-While an agent works on a thread, its dinosaur sits at the end of that sidebar row and taps away at a glowing cyan screen. Dark mode pairs T3 Code's stock palette with a pure `#000000` OLED background; light mode uses the stock light palette.
+While an agent works on a thread, its dinosaur taps away at a glowing cyan screen in that sidebar row. On thread cards the dino stands in the bottom-right corner next to the agent icon, its feet level with the icon; the title truncates just before it and the top line keeps its full width. Idle dinos fade back so the active ones stand out. Dark mode pairs T3 Code's stock palette with a pure `#000000` OLED background; light mode uses the stock light palette.
 
 ## Layout
 
