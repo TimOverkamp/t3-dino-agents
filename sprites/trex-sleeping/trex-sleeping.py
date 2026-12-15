@@ -24,8 +24,8 @@ COLOR_MAP: dict[str, str] = {
 }
 
 # 6-frame calm sleeping loop, each frame 24x18:
-# - Same mint T-rex slumped/curled low on the floor beside its desk (facing left)
-# - Laptop sits closed and dark on the desk; T-rex eyes are closed to a calm 1px line
+# - Same mint T-rex curled snugly on the floor beside its closed-laptop desk (facing left)
+# - Eyes closed to a calm 1px line; chin rests cozily onto its tucked chest/belly (no gap)
 # - Upper torso and head gently rise 1px on inhale (frames 3-5) and settle on exhale (frames 0-2)
 # - Two staggered crisp 4x4 "z" glyphs drift up 1px per frame and fade (W -> B -> L -> O)
 FRAMES: list[list[str]] = [
@@ -43,16 +43,16 @@ FRAMES: list[list[str]] = [
         "...........OOOOOOO......",
         "..........OGGGGGGGOD....",
         ".........OGDGGGGGGGO....",
-        "..OOOOOOOOGGGGOOOGGGOD..",
-        "..OLLLLLO..OGGGGGGGGGGO.",
-        ".OOOOOOOOO..OOOOOGGGGGO.",
-        ".OL.....LO..OGGBBGGGGGO.",
-        ".OL.....LO.OGGBBGGGGGGGO",
-        ".OO.....OO..OOOOOOOOOOO.",
+        "..OOOOOO.OGGGGOOOGGGOD..",
+        ".OLLLLLO.OGGGGGGGGGGGGO.",
+        "OOOOOOOOO.OOOOOGGGGGGO..",
+        "OL.....LO.OGGBBGGGGGGOD.",
+        "OL.....LO.OGBBGGGGGGGGO.",
+        "OO.....OO..OOOOOOOOOOO..",
     ],
-    # Frame 1 (Exhale/low): z-A rises 1px (B), z-B fades to wisp (O)
+    # Frame 1 (Exhale/low): z-A rises 1px (B), z-B gone
     [
-        "................OO......",
+        "........................",
         "........................",
         "........................",
         "..........BBBB..........",
@@ -64,12 +64,12 @@ FRAMES: list[list[str]] = [
         "...........OOOOOOO......",
         "..........OGGGGGGGOD....",
         ".........OGDGGGGGGGO....",
-        "..OOOOOOOOGGGGOOOGGGOD..",
-        "..OLLLLLO..OGGGGGGGGGGO.",
-        ".OOOOOOOOO..OOOOOGGGGGO.",
-        ".OL.....LO..OGGBBGGGGGO.",
-        ".OL.....LO.OGGBBGGGGGGGO",
-        ".OO.....OO..OOOOOOOOOOO.",
+        "..OOOOOO.OGGGGOOOGGGOD..",
+        ".OLLLLLO.OGGGGGGGGGGGGO.",
+        "OOOOOOOOO.OOOOOGGGGGGO..",
+        "OL.....LO.OGGBBGGGGGGOD.",
+        "OL.....LO.OGBBGGGGGGGGO.",
+        "OO.....OO..OOOOOOOOOOO..",
     ],
     # Frame 2 (Exhale/low): z-A rises 1px (L), z-B gone
     [
@@ -85,12 +85,12 @@ FRAMES: list[list[str]] = [
         "...........OOOOOOO......",
         "..........OGGGGGGGOD....",
         ".........OGDGGGGGGGO....",
-        "..OOOOOOOOGGGGOOOGGGOD..",
-        "..OLLLLLO..OGGGGGGGGGGO.",
-        ".OOOOOOOOO..OOOOOGGGGGO.",
-        ".OL.....LO..OGGBBGGGGGO.",
-        ".OL.....LO.OGGBBGGGGGGGO",
-        ".OO.....OO..OOOOOOOOOOO.",
+        "..OOOOOO.OGGGGOOOGGGOD..",
+        ".OLLLLLO.OGGGGGGGGGGGGO.",
+        "OOOOOOOOO.OOOOOGGGGGGO..",
+        "OL.....LO.OGGBBGGGGGGOD.",
+        "OL.....LO.OGBBGGGGGGGGO.",
+        "OO.....OO..OOOOOOOOOOO..",
     ],
     # Frame 3 (Inhale/+1px upper body & head): z-A rises 1px (O), z-B spawns low (W)
     [
@@ -106,16 +106,16 @@ FRAMES: list[list[str]] = [
         "..........OGGGGGGGOD....",
         ".........OGDGGGGGGGO....",
         ".........OGGGGOOOGGGOD..",
-        "..OOOOOOO.OGGGGGGGGGGO..",
-        "..OLLLLLO..OOOOOGGGGGO..",
-        ".OOOOOOOOO..OGGBBGGGGGOD",
-        ".OL.....LO.OGGBBGGGGGGGO",
-        ".OL.....LO.OGBBGGGGGGGGO",
-        ".OO.....OO..OOOOOOOOOOO.",
+        "..OOOOOO.OGGGGGGGGGGGGO.",
+        ".OLLLLLO..OOOOOGGGGGGO..",
+        "OOOOOOOOO.OGGBBGGGGGGOD.",
+        "OL.....LO.OGBBGGGGGGGGO.",
+        "OL.....LO.OGBBGGGGGGGGO.",
+        "OO.....OO..OOOOOOOOOOO..",
     ],
-    # Frame 4 (Inhale/+1px): z-A fades to wisp (O), z-B rises 1px (B)
+    # Frame 4 (Inhale/+1px): z-A gone, z-B rises 1px (B)
     [
-        "...........OO...........",
+        "........................",
         "........................",
         "...............BBBB.....",
         ".................B......",
@@ -127,12 +127,12 @@ FRAMES: list[list[str]] = [
         "..........OGGGGGGGOD....",
         ".........OGDGGGGGGGO....",
         ".........OGGGGOOOGGGOD..",
-        "..OOOOOOO.OGGGGGGGGGGO..",
-        "..OLLLLLO..OOOOOGGGGGO..",
-        ".OOOOOOOOO..OGGBBGGGGGOD",
-        ".OL.....LO.OGGBBGGGGGGGO",
-        ".OL.....LO.OGBBGGGGGGGGO",
-        ".OO.....OO..OOOOOOOOOOO.",
+        "..OOOOOO.OGGGGGGGGGGGGO.",
+        ".OLLLLLO..OOOOOGGGGGGO..",
+        "OOOOOOOOO.OGGBBGGGGGGOD.",
+        "OL.....LO.OGBBGGGGGGGGO.",
+        "OL.....LO.OGBBGGGGGGGGO.",
+        "OO.....OO..OOOOOOOOOOO..",
     ],
     # Frame 5 (Inhale/+1px): z-A gone, z-B rises 1px (L)
     [
@@ -148,12 +148,12 @@ FRAMES: list[list[str]] = [
         "..........OGGGGGGGOD....",
         ".........OGDGGGGGGGO....",
         ".........OGGGGOOOGGGOD..",
-        "..OOOOOOO.OGGGGGGGGGGO..",
-        "..OLLLLLO..OOOOOGGGGGO..",
-        ".OOOOOOOOO..OGGBBGGGGGOD",
-        ".OL.....LO.OGGBBGGGGGGGO",
-        ".OL.....LO.OGBBGGGGGGGGO",
-        ".OO.....OO..OOOOOOOOOOO.",
+        "..OOOOOO.OGGGGGGGGGGGGO.",
+        ".OLLLLLO..OOOOOGGGGGGO..",
+        "OOOOOOOOO.OGGBBGGGGGGOD.",
+        "OL.....LO.OGBBGGGGGGGGO.",
+        "OL.....LO.OGBBGGGGGGGGO.",
+        "OO.....OO..OOOOOOOOOOO..",
     ],
 ]
 

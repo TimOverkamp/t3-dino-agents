@@ -16,11 +16,11 @@ While an agent works on a thread, its dinosaur sits at the end of that sidebar r
 
 ## Layout
 
-- `sprites/<name>/` — one dino: `<name>.py` holds the frames as ASCII pixel grids and writes `<name>.svg` (frame strip), `preview.png` and `meta.json`.
+- `sprites/<name>/` — one dino in one mood (`trex`, `trex-waiting`, `trex-sleeping`, …): `<name>.py` holds the frames as ASCII pixel grids and writes `<name>.svg` (frame strip), `preview.png` and `meta.json`.
 - `sprites/render_gifs.py` — renders the animated `<name>.gif` showcase cards from each sprite's `.svg` and `meta.json`.
 - `agents.json` — which agent gets which sprite per state (`working`, `waiting`, `sleeping`). `match` is a CSS selector for that agent's icon in the sidebar row.
 - `theme/palette.json` — the theme colors.
-- `build.py` — combines all of it into `theme/dino-agents.json`.
+- `build.py` — combines all of it into `theme/dino-agents.json`, embedding each sprite as a small PNG (themes cap CSS at 100k characters).
 
 ## Build and apply
 
