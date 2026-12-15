@@ -1,14 +1,45 @@
 {
-  "_comment": "Which sprites each agent gets per state (working / waiting / sleeping). 'match' is a CSS selector for the agent's icon inside a sidebar row; the entry without 'match' is the default.",
+  "_comment": "Which sprites each agent gets per state (working / waiting / failed / sleeping). 'match' is a CSS selector for the agent's icon inside a sidebar row; the entry without 'match' is the default.",
   "agents": [
-    { "id": "claude", "match": "path[d^=\"m50.228 170.321\"]",
-      "sprites": { "working": "brachiosaurus", "waiting": "brachiosaurus-waiting", "sleeping": "brachiosaurus-sleeping" } },
-    { "id": "antigravity", "match": "svg[viewBox=\"0 0 128 128\"] > image",
-      "sprites": { "working": "pterodactyl", "waiting": "pterodactyl-waiting", "sleeping": "pterodactyl-sleeping" } },
-    { "id": "pi", "match": "svg[viewBox=\"165.29 165.29 469.43 469.43\"]",
-      "sprites": { "working": "ankylosaurus", "waiting": "ankylosaurus-waiting", "sleeping": "ankylosaurus-sleeping" } },
-    { "id": "default",
-      "sprites": { "working": "trex", "waiting": "trex-waiting", "sleeping": "trex-sleeping" } }
+    {
+      "id": "claude",
+      "match": "path[d^=\"m50.228 170.321\"]",
+      "sprites": {
+        "working": "brachiosaurus",
+        "waiting": "brachiosaurus-waiting",
+        "sleeping": "brachiosaurus-sleeping",
+        "failed": "brachiosaurus-failed"
+      }
+    },
+    {
+      "id": "antigravity",
+      "match": "svg[viewBox=\"0 0 128 128\"] > image",
+      "sprites": {
+        "working": "pterodactyl",
+        "waiting": "pterodactyl-waiting",
+        "sleeping": "pterodactyl-sleeping",
+        "failed": "pterodactyl-failed"
+      }
+    },
+    {
+      "id": "pi",
+      "match": "svg[viewBox=\"165.29 165.29 469.43 469.43\"]",
+      "sprites": {
+        "working": "ankylosaurus",
+        "waiting": "ankylosaurus-waiting",
+        "sleeping": "ankylosaurus-sleeping",
+        "failed": "ankylosaurus-failed"
+      }
+    },
+    {
+      "id": "default",
+      "sprites": {
+        "working": "trex",
+        "waiting": "trex-waiting",
+        "sleeping": "trex-sleeping",
+        "failed": "trex-failed"
+      }
+    }
   ],
   "scale": 1.5
 }
