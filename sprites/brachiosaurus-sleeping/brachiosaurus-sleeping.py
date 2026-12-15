@@ -13,14 +13,14 @@ PREVIEW_SCALE = 12
 SUGGESTED_FRAME_DURATION_MS = 450
 
 # 7-color palette matching sprites/brachiosaurus/brachiosaurus.py (no glowing cyan screen while asleep).
-# Z's fade smoothly against pure #000000 black via W -> B -> L -> O.
+# Quiet stationary Z fades gently against pure #000000 black via muted slate L -> dim Z -> absent.
 COLOR_MAP: dict[str, str] = {
     "O": "#5A2C20",  # Deep warm cocoa-clay outline & closed eyelid
     "M": "#D97757",  # Warm terracotta/clay orange main body
     "D": "#AE5032",  # Deep terracotta shadow, nostril & bottom book cover
-    "B": "#FBE5CE",  # Soft cream belly, book pages & Z mid-fade
-    "W": "#FFF9F2",  # Crisp warm-white bright Z
-    "L": "#6B859E",  # Cool slate-silver desk & Z fade
+    "B": "#FBE5CE",  # Soft cream belly & book pages
+    "L": "#6B859E",  # Cool slate-silver desk & quiet Z
+    "Z": "#384857",  # Dim slate fade frame for Z
     "K": "#5E9E8B",  # Muted sage-teal top book cover
 }
 
@@ -29,38 +29,17 @@ COLOR_MAP: dict[str, str] = {
 # - Long neck arches gracefully forward so its chin stays rested on the desk across all frames
 # - Closed eye (1px line), tucked legs, cream belly & neck stripe preserved
 # - Rounded back/neck arch rises 1px on inhale (frames 3-5) and settles on exhale (frames 0-2)
-# - Two staggered crisp 4x4 "z" glyphs drift up 1px per frame and fade (W -> B -> L -> O)
+# - One quiet 4x4 "z" stays in place above the head and fades slowly (L, L, L, Z, off, Z)
 FRAMES: list[list[str]] = [
-    # Frame 0 (Exhale/low): z-A spawns low (W), z-B high fading (O)
-    [
-        "..........OOOO..........",
-        "............O...........",
-        "...........O............",
-        "..........OOOO..........",
-        ".....WWWW...............",
-        ".......W................",
-        "......W.................",
-        ".....WWWW...............",
-        "OOOOO.....OOOOO.........",
-        "OKKKO....OMMMMMOO.......",
-        "OKBBO...OMDMMMMMMO......",
-        ".ODDDO..OMOOOMMBMMO.....",
-        ".ODBBO..OMMMMMMBMMMO....",
-        "OLLLLLLOOOOOOMMBMMMMOO..",
-        "OOOOOOOOOOOOOMMBMMMMMMO.",
-        "OL........LOOMBBMMMMMMO.",
-        "OL........LO.OMMMMMMOOO.",
-        "OO........OO..OOOOOO....",
-    ],
-    # Frame 1 (Exhale/low): z-A rises 1px (B), z-B gone
+    # Frame 0 (Exhale/low): stationary Z visible (L)
     [
         "........................",
         "........................",
         "........................",
-        ".....BBBB...............",
-        ".......B................",
-        "......B.................",
-        ".....BBBB...............",
+        "........LLLL............",
+        "..........L.............",
+        ".........L..............",
+        "........LLLL............",
         "........................",
         "OOOOO.....OOOOO.........",
         "OKKKO....OMMMMMOO.......",
@@ -73,15 +52,15 @@ FRAMES: list[list[str]] = [
         "OL........LO.OMMMMMMOOO.",
         "OO........OO..OOOOOO....",
     ],
-    # Frame 2 (Exhale/low): z-A rises 1px (L), z-B gone
+    # Frame 1 (Exhale/low): stationary Z visible (L)
     [
         "........................",
         "........................",
-        ".....LLLL...............",
-        ".......L................",
-        "......L.................",
-        ".....LLLL...............",
         "........................",
+        "........LLLL............",
+        "..........L.............",
+        ".........L..............",
+        "........LLLL............",
         "........................",
         "OOOOO.....OOOOO.........",
         "OKKKO....OMMMMMOO.......",
@@ -94,15 +73,36 @@ FRAMES: list[list[str]] = [
         "OL........LO.OMMMMMMOOO.",
         "OO........OO..OOOOOO....",
     ],
-    # Frame 3 (Inhale/+1px arched back): z-A rises 1px (O), z-B spawns low (W)
+    # Frame 2 (Exhale/low): stationary Z visible (L)
     [
         "........................",
-        ".....OOOO...............",
-        ".......O................",
-        "......O...WWWW..........",
-        ".....OOOO...W...........",
-        "...........W............",
-        "..........WWWW..........",
+        "........................",
+        "........................",
+        "........LLLL............",
+        "..........L.............",
+        ".........L..............",
+        "........LLLL............",
+        "........................",
+        "OOOOO.....OOOOO.........",
+        "OKKKO....OMMMMMOO.......",
+        "OKBBO...OMDMMMMMMO......",
+        ".ODDDO..OMOOOMMBMMO.....",
+        ".ODBBO..OMMMMMMBMMMO....",
+        "OLLLLLLOOOOOOMMBMMMMOO..",
+        "OOOOOOOOOOOOOMMBMMMMMMO.",
+        "OL........LOOMBBMMMMMMO.",
+        "OL........LO.OMMMMMMOOO.",
+        "OO........OO..OOOOOO....",
+    ],
+    # Frame 3 (Inhale/+1px arched back): stationary Z dims (Z)
+    [
+        "........................",
+        "........................",
+        "........................",
+        "........ZZZZ............",
+        "..........Z.............",
+        ".........Z..............",
+        "........ZZZZ............",
         "........................",
         "OOOOO.....OOOOOO........",
         "OKKKO....OMMMMMMMO......",
@@ -115,14 +115,14 @@ FRAMES: list[list[str]] = [
         "OL........LO.OMMMMMMOOO.",
         "OO........OO..OOOOOO....",
     ],
-    # Frame 4 (Inhale/+1px arched back): z-A gone, z-B rises 1px (B)
+    # Frame 4 (Inhale/+1px arched back): Z absent (rest)
     [
         "........................",
         "........................",
-        "..........BBBB..........",
-        "............B...........",
-        "...........B............",
-        "..........BBBB..........",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
         "........................",
         "........................",
         "OOOOO.....OOOOOO........",
@@ -136,15 +136,15 @@ FRAMES: list[list[str]] = [
         "OL........LO.OMMMMMMOOO.",
         "OO........OO..OOOOOO....",
     ],
-    # Frame 5 (Inhale/+1px arched back): z-A gone, z-B rises 1px (L)
+    # Frame 5 (Inhale/+1px arched back): stationary Z fades back in (Z)
     [
         "........................",
-        "..........LLLL..........",
-        "............L...........",
-        "...........L............",
-        "..........LLLL..........",
         "........................",
         "........................",
+        "........ZZZZ............",
+        "..........Z.............",
+        ".........Z..............",
+        "........ZZZZ............",
         "........................",
         "OOOOO.....OOOOOO........",
         "OKKKO....OMMMMMMMO......",
