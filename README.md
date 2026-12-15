@@ -18,9 +18,9 @@ While an agent works on a thread, its dinosaur sits at the end of that sidebar r
 
 - `sprites/<name>/` — one dino in one mood (`trex`, `trex-asking`, `trex-waiting`, `trex-failed`, `trex-sleeping`, …). The `-waiting` sprites are generated from the `-asking` ones with the bubble removed: `<name>.py` holds the frames as ASCII pixel grids and writes `<name>.svg` (frame strip), `preview.png` and `meta.json`.
 - `sprites/render_gifs.py` — renders the animated `<name>.gif` showcase cards from each sprite's `.svg` and `meta.json`.
-- `agents.json` — which agent gets which sprite per state (`working`, `waiting`, `sleeping`). `match` is a CSS selector for that agent's icon in the sidebar row.
+- `agents.json` — which agent gets which sprite per state (`working`, `waiting`, `sleeping`). `match` is a CSS selector for that agent's icon in the sidebar row; add new agents before the `default` entry, which is the fallback.
 - `theme/palette.json` — the theme colors.
-- `build.py` — combines all of it into `theme/dino-agents.json`, embedding each sprite as a small PNG (themes cap CSS at 100k characters).
+- `build.py` — combines all of it into `theme/dino-agents.json`, embedding each sprite as a small PNG (themes cap CSS at 100k characters). That file is generated, so don't edit it by hand.
 
 ## Build and apply
 
@@ -36,7 +36,7 @@ Then install it:
 cp theme/dino-agents.json ~/.t3/userdata/themes/dino-agents.json
 ```
 
-and switch T3 Code to the theme `dino-agents` (or ask an agent in T3 Code to switch to it). If the change doesn't show, switch to another theme and back, or reload the window.
+and switch T3 Code to the theme `dino-agents` (or ask an agent in T3 Code to switch to it; it calls `t3_theme_set` with `themeId: "dino-agents"`, which needs a full-access thread). If the change doesn't show, switch to another theme and back, or reload the window.
 
 ## How it detects agent state
 
