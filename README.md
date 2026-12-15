@@ -25,7 +25,13 @@ python3 sprites/<name>/<name>.py   # after editing a sprite
 python3 build.py
 ```
 
-Then ask an agent in T3 Code to apply `theme/dino-agents.json` as theme `dino-agents`.
+Then install it:
+
+```sh
+cp theme/dino-agents.json ~/.t3/userdata/themes/dino-agents.json
+```
+
+and switch T3 Code to the theme `dino-agents` (or ask an agent in T3 Code to switch to it). If the change doesn't show, switch to another theme and back, or reload the window.
 
 ## How it detects a working agent
 
