@@ -1,0 +1,10 @@
+{
+  "_comment": "Which sprite each agent gets. 'match' is a CSS selector for the agent's icon inside a sidebar row; the entry without 'match' is the default.",
+  "agents": [
+    { "id": "claude",      "sprite": "brachiosaurus", "match": "path[d^=\"m50.228 170.321\"]" },
+    { "id": "antigravity", "sprite": "pterodactyl",   "match": "path[d^=\"M568.003 115.821\"]" },
+    { "id": "pi",          "sprite": "ankylosaurus",  "match": "svg[viewBox=\"165.29 165.29 469.43 469.43\"]" },
+    { "id": "default",     "sprite": "trex" }
+  ],
+  "scale": 1.5
+}
