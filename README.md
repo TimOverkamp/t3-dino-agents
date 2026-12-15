@@ -1,20 +1,24 @@
+<div align="center">
+
 # Dino Agents
 
-A T3 Code theme: while an agent is working on a thread, a little pixel dinosaur sits at the end of that thread's sidebar row and works at a tiny laptop. Each agent gets its own dino.
+**A pure-black OLED theme for T3 Code where every working agent gets a tiny pixel dinosaur at its own laptop.**
 
-| Agent | Dino |
-| --- | --- |
-| Claude | Brachiosaurus librarian |
-| Antigravity | Hovering pterodactyl |
-| Pi | Ankylosaurus tinkerer |
-| everything else | Mint T-rex |
+</div>
 
-The colors are T3 Code's stock dark palette with a pure-black (OLED) background, and the stock light palette in light mode.
+| ![Brachiosaurus librarian](sprites/brachiosaurus/brachiosaurus.gif) | ![Hovering pterodactyl](sprites/pterodactyl/pterodactyl.gif) | ![Ankylosaurus tinkerer](sprites/ankylosaurus/ankylosaurus.gif) | ![Mint T-rex](sprites/trex/trex.gif) |
+| :---: | :---: | :---: | :---: |
+| **Brachiosaurus** | **Pterodactyl** | **Ankylosaurus** | **Mint T-Rex** |
+| `Claude` | `Antigravity` | `Pi` | `Everything else` |
+| Librarian with a stack of books | Hovering at a floating laptop | Club-tailing a sparky gadget | Tiny arms, steady hustle |
+
+While an agent works on a thread, its dinosaur sits at the end of that sidebar row and taps away at a glowing cyan screen. Dark mode pairs T3 Code's stock palette with a pure `#000000` OLED background; light mode uses the stock light palette.
 
 ## Layout
 
 - `sprites/<name>/` — one dino: `<name>.py` holds the frames as ASCII pixel grids and writes `<name>.svg` (frame strip), `preview.png` and `meta.json`.
-- `agents.json` — which agent gets which sprite. `match` is a CSS selector for that agent's icon in the sidebar row.
+- `sprites/render_gifs.py` — renders the animated `<name>.gif` showcase cards from each sprite's `.svg` and `meta.json`.
+- `agents.json` — which agent gets which sprite per state (`working`, `waiting`, `sleeping`). `match` is a CSS selector for that agent's icon in the sidebar row.
 - `theme/palette.json` — the theme colors.
 - `build.py` — combines all of it into `theme/dino-agents.json`.
 
@@ -22,6 +26,7 @@ The colors are T3 Code's stock dark palette with a pure-black (OLED) background,
 
 ```sh
 python3 sprites/<name>/<name>.py   # after editing a sprite
+python3 sprites/render_gifs.py     # refresh README showcase GIFs
 python3 build.py
 ```
 
@@ -33,6 +38,6 @@ cp theme/dino-agents.json ~/.t3/userdata/themes/dino-agents.json
 
 and switch T3 Code to the theme `dino-agents` (or ask an agent in T3 Code to switch to it). If the change doesn't show, switch to another theme and back, or reload the window.
 
-## How it detects a working agent
+## How it detects agent state
 
-T3 Code gives each sidebar row an accessible label like `Title, Working, Project`. The CSS targets rows whose label contains `, Working` or `, Goal`, and picks the sprite with `:has()` on the agent icon inside the row. Neither is a stable theming API, so a T3 Code update can break it.
+T3 Code gives each sidebar row an accessible label like `Title, Working, Project`. The CSS matches `working` rows (`, Working`, `, Goal`), `waiting` rows (`, Done`, `, Input`, `, Approval`, `, Request`, `, Waiting`, `, Woke`, `, Failed`, `, Limited`), and `sleeping` card rows (`[data-testid="sidebar-row-card"]` without a status label), picking the sprite with `:has()` on the agent icon inside the row. Missing state sprites are skipped by `build.py`. Neither is a stable theming API, so a T3 Code update can break it.
