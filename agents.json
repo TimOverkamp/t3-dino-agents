@@ -1,14 +1,15 @@
 {
-  "_comment": "Which sprites each agent gets per state (working / waiting / failed / sleeping). 'match' is a CSS selector for the agent's icon inside a sidebar row; the entry without 'match' is the default.",
+  "_comment": "Which sprites each agent gets per state (working / asking / waiting / failed / sleeping). 'match' is a CSS selector for the agent's icon inside a sidebar row; the entry without 'match' is the default.",
   "agents": [
     {
       "id": "claude",
       "match": "path[d^=\"m50.228 170.321\"]",
       "sprites": {
         "working": "brachiosaurus",
+        "asking": "brachiosaurus-asking",
         "waiting": "brachiosaurus-waiting",
-        "sleeping": "brachiosaurus-sleeping",
-        "failed": "brachiosaurus-failed"
+        "failed": "brachiosaurus-failed",
+        "sleeping": "brachiosaurus-sleeping"
       }
     },
     {
@@ -16,9 +17,10 @@
       "match": "svg[viewBox=\"0 0 128 128\"] > image",
       "sprites": {
         "working": "pterodactyl",
+        "asking": "pterodactyl-asking",
         "waiting": "pterodactyl-waiting",
-        "sleeping": "pterodactyl-sleeping",
-        "failed": "pterodactyl-failed"
+        "failed": "pterodactyl-failed",
+        "sleeping": "pterodactyl-sleeping"
       }
     },
     {
@@ -26,18 +28,20 @@
       "match": "svg[viewBox=\"165.29 165.29 469.43 469.43\"]",
       "sprites": {
         "working": "ankylosaurus",
+        "asking": "ankylosaurus-asking",
         "waiting": "ankylosaurus-waiting",
-        "sleeping": "ankylosaurus-sleeping",
-        "failed": "ankylosaurus-failed"
+        "failed": "ankylosaurus-failed",
+        "sleeping": "ankylosaurus-sleeping"
       }
     },
     {
       "id": "default",
       "sprites": {
         "working": "trex",
+        "asking": "trex-asking",
         "waiting": "trex-waiting",
-        "sleeping": "trex-sleeping",
-        "failed": "trex-failed"
+        "failed": "trex-failed",
+        "sleeping": "trex-sleeping"
       }
     }
   ],

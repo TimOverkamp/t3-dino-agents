@@ -16,7 +16,7 @@ While an agent works on a thread, its dinosaur sits at the end of that sidebar r
 
 ## Layout
 
-- `sprites/<name>/` — one dino in one mood (`trex`, `trex-waiting`, `trex-sleeping`, …): `<name>.py` holds the frames as ASCII pixel grids and writes `<name>.svg` (frame strip), `preview.png` and `meta.json`.
+- `sprites/<name>/` — one dino in one mood (`trex`, `trex-asking`, `trex-waiting`, `trex-failed`, `trex-sleeping`, …). The `-waiting` sprites are generated from the `-asking` ones with the bubble removed: `<name>.py` holds the frames as ASCII pixel grids and writes `<name>.svg` (frame strip), `preview.png` and `meta.json`.
 - `sprites/render_gifs.py` — renders the animated `<name>.gif` showcase cards from each sprite's `.svg` and `meta.json`.
 - `agents.json` — which agent gets which sprite per state (`working`, `waiting`, `sleeping`). `match` is a CSS selector for that agent's icon in the sidebar row.
 - `theme/palette.json` — the theme colors.
