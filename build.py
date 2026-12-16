@@ -33,6 +33,9 @@ ANY = ":is(" + ", ".join(STATES.values()) + ")"
 CARD = '[data-testid="sidebar-row-card"]'
 # the card's agent-icon slot (bottom line, right end): the dino sits just right of it
 AGENT_SLOT = 'span[aria-hidden="true"].pointer-events-none.inline-flex.shrink-0'
+# T3 renders previous providers first, then the current icon (possibly wrapped).
+LAST_ICON = f"{AGENT_SLOT} > span > :last-child"
+CURRENT_AGENT = f":is({LAST_ICON}, {LAST_ICON} *)"
 # the card line just above the agent-icon line (the title): the raised dino reaches into its right end
 TITLE_LINE = 'div.flex.min-w-0:has(+ div.flex.min-w-0 ' + AGENT_SLOT + ')'
 
@@ -95,7 +98,7 @@ def main() -> None:
             name = a["sprites"].get(state)
             if not name:
                 continue
-            row = base + (f":has({a['match']})" if "match" in a else "")
+            row = base + (f":has({a['match']}{CURRENT_AGENT})" if "match" in a else "")
             block = sprite_css(name, row, scale)
             if block:
                 css.append(f"/* {a['id']} {state} */" + block)
