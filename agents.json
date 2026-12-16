@@ -35,6 +35,17 @@
       }
     },
     {
+      "id": "codex",
+      "match": "svg[viewBox=\"100 100 411 411\"]:not(.size-2)",
+      "sprites": {
+        "working": "stegosaurus",
+        "asking": "stegosaurus-asking",
+        "waiting": "stegosaurus-waiting",
+        "failed": "stegosaurus-failed",
+        "sleeping": "stegosaurus-sleeping"
+      }
+    },
+    {
       "id": "default",
       "sprites": {
         "working": "trex",

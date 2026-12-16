@@ -21,6 +21,7 @@ ACCENTS: dict[str, tuple[int, int, int]] = {
     "brachiosaurus": (217, 119, 87),
     "pterodactyl": (140, 123, 209),
     "ankylosaurus": (77, 159, 138),
+    "stegosaurus": (103, 170, 255),
     "trex": (74, 222, 128),
 }
 DEFAULT_ACCENT = (107, 133, 158)
