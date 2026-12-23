@@ -250,8 +250,8 @@ def frame(dino, state, i):
     if asking and i < 4:
         put(stamp(1, 1 + int(i in (1, 2)), ".yyyyy.", "yyoooyy", "yoyyyoy", "yyyyooy", "yyyooyy", "yyyyyyy",
                   "yyyooyy", ".yyyyy.", "..yy..."))
-    elif asleep and i != 4:
-        put(stamp(17 if dino == "brachiosaurus" else 4, 5 - int(i in (2, 3)), "zzzzz", "...zz", "..zz.", ".zz..", "zzzzz"))
+    elif asleep:  # always there, drifting one pixel at a time so it never pops
+        put(stamp(17 if dino == "brachiosaurus" else 4, 5 - (0, 1, 2, 2, 1, 0)[i], "zzzzz", "...zz", "..zz.", ".zz..", "zzzzz"))
     elif failed and i in (1, 2, 3):
         put(stamp(3 + i % 2, desk - 1 - 2 * i, "zz", "z."))
     return ["".join(grid.get((x, y), ".") for x in range(WIDTH)) for y in range(HEIGHT)]
