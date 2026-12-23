@@ -1,45 +1,28 @@
 #!/usr/bin/env python3
-"""Render animated pixel-art GIFs for the README from sprites/<name>/<name>.svg."""
+"""Render the README images into assets/: <dino>.gif, states.gif and colors.png. Needs Pillow."""
 
 from __future__ import annotations
 
-import json
-import re
 from pathlib import Path
+
 from PIL import Image
 
-SPRITES_DIR = Path(__file__).resolve().parent
+from dinos import COLORWAYS, DINOS, FRAMES, HEIGHT, STATES, WIDTH, frame, palette
 
-SCALE = 6
+ASSETS = Path(__file__).resolve().parents[1] / "assets"
+
+SCALE = 4
 PAD_X = 16
 PAD_Y = 14
 RADIUS = 10
 BORDER_WIDTH = 2
 
-# Subtle border accent per dino matching its primary skin color.
-ACCENTS: dict[str, tuple[int, int, int]] = {
-    "brachiosaurus": (217, 119, 87),
-    "pterodactyl": (140, 123, 209),
-    "ankylosaurus": (77, 159, 138),
-    "stegosaurus": (103, 170, 255),
-    "trex": (74, 222, 128),
-}
-DEFAULT_ACCENT = (107, 133, 158)
 
-
-def parse_svg_frames(svg_text: str, fw: int, fh: int, count: int) -> list[Image.Image]:
-    """Rasterize horizontal SVG frame strip into RGBA images."""
-    frames = [Image.new("RGBA", (fw, fh), (0, 0, 0, 0)) for _ in range(count)]
-    for fill, d in re.findall(
-        r'<path[^>]*fill=["\']#([0-9a-fA-F]{6})["\'][^>]*d=["\']([^"\']+)', svg_text
-    ):
-        rgba = tuple(int(fill[i : i + 2], 16) for i in (0, 2, 4)) + (255,)
-        for x_s, y_s, n_s in re.findall(r"M(\d+) (\d+)h(\d+)", d):
-            x, y, n = int(x_s), int(y_s), int(n_s)
-            for i in range(n):
-                gx = x + i
-                frames[gx // fw].putpixel((gx % fw, y), rgba)
-    return frames
+def draw(dino: str, state: str, i: int, color: str, scale: int) -> Image.Image:
+    rgba = {key: tuple(bytes.fromhex(value[1:])) + (255,) for key, value in palette(color).items()}
+    image = Image.new("RGBA", (WIDTH, HEIGHT))
+    image.putdata([rgba.get(key, (0, 0, 0, 0)) for row in frame(dino, state, i) for key in row])
+    return image.resize((WIDTH * scale, HEIGHT * scale), Image.Resampling.NEAREST)
 
 
 def make_oled_card(
@@ -102,54 +85,37 @@ def to_exact_palette_frames(rgba_frames: list[Image.Image]) -> list[Image.Image]
     return p_frames
 
 
-def render_sprite_gif(folder: Path) -> Path | None:
-    name = folder.name
-    svg_path = folder / f"{name}.svg"
-    meta_path = folder / "meta.json"
-    if not (svg_path.exists() and meta_path.exists()):
-        return None
+def save_gif(name: str, frames: list[Image.Image], duration: int) -> None:
+    first, *rest = to_exact_palette_frames(frames)
+    first.save(ASSETS / name, save_all=True, append_images=rest, duration=duration, loop=0,
+               transparency=0, disposal=2, optimize=False)
+    print(f"wrote assets/{name}")
 
-    meta = json.loads(meta_path.read_text(encoding="utf-8"))
-    fw = meta["frameWidth"]
-    fh = meta["frameHeight"]
-    count = meta["frameCount"]
-    dur = meta["suggestedFrameDurationMs"]
 
-    svg_frames = parse_svg_frames(svg_path.read_text(encoding="utf-8"), fw, fh, count)
-    cw, ch = fw * SCALE + PAD_X * 2, fh * SCALE + PAD_Y * 2
-
-    accent = ACCENTS.get(name, DEFAULT_ACCENT)
-    border_rgb = tuple(int(24 * 0.55 + accent[i] * 0.45) for i in range(3))
-    base_card = make_oled_card(cw, ch, RADIUS, border_rgb, BORDER_WIDTH)
-
-    rgba_frames: list[Image.Image] = []
-    for sf in svg_frames:
-        scaled = sf.resize((fw * SCALE, fh * SCALE), Image.Resampling.NEAREST)
-        frame = base_card.copy()
-        frame.alpha_composite(scaled, (PAD_X, PAD_Y))
-        rgba_frames.append(frame)
-
-    p_frames = to_exact_palette_frames(rgba_frames)
-    out_path = folder / f"{name}.gif"
-    p_frames[0].save(
-        out_path,
-        save_all=True,
-        append_images=p_frames[1:],
-        duration=dur,
-        loop=0,
-        transparency=0,
-        disposal=2,
-        optimize=False,
-    )
-    return out_path
+def grid(cells: list[list[Image.Image]], gap: int = 12) -> Image.Image:
+    """Lay equally sized sprites out on one black card."""
+    w, h = cells[0][0].width + gap, cells[0][0].height + gap
+    card = make_oled_card(len(cells[0]) * w + gap, len(cells) * h + gap, RADIUS, (40, 40, 40), BORDER_WIDTH)
+    for y, row in enumerate(cells):
+        for x, cell in enumerate(row):
+            card.alpha_composite(cell, (gap + x * w, gap + y * h))
+    return card
 
 
 def main() -> None:
-    for entry in sorted(SPRITES_DIR.iterdir()):
-        if entry.is_dir():
-            out = render_sprite_gif(entry)
-            if out is not None:
-                print(f"wrote {out.relative_to(SPRITES_DIR.parent)} ({out.stat().st_size} bytes)")
+    for dino, color in DINOS.items():
+        accent = bytes.fromhex(COLORWAYS[color][1][1:])
+        border = tuple(int(24 * 0.55 + c * 0.45) for c in accent)
+        card = make_oled_card(WIDTH * SCALE + PAD_X * 2, HEIGHT * SCALE + PAD_Y * 2, RADIUS, border, BORDER_WIDTH)
+        frames = []
+        for i in range(FRAMES):
+            frames.append(card.copy())
+            frames[-1].alpha_composite(draw(dino, "working", i, color, SCALE), (PAD_X, PAD_Y))
+        save_gif(f"{dino}.gif", frames, STATES["working"])
+    save_gif("states.gif", [grid([[draw(d, s, i, c, 3) for s in STATES] for d, c in DINOS.items()])
+                            for i in range(FRAMES)], STATES["asking"])
+    grid([[draw(d, "working", 0, c, 3) for c in COLORWAYS] for d in ("trex", "spinosaurus")]).save(ASSETS / "colors.png")
+    print("wrote assets/colors.png")
 
 
 if __name__ == "__main__":

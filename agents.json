@@ -1,60 +1,13 @@
 {
-  "_comment": "Which sprites each agent gets per state (working / asking / waiting / failed / sleeping). 'match' is a CSS selector for the agent's icon inside a sidebar row; the entry without 'match' is the default.",
+  "_comment": "Which dino each agent gets, and in which color. 'dino' and 'color' take any name from sprites/dinos.py; leave out 'color' for the dino's own. 'match' is a CSS selector for the agent's icon inside a sidebar row; the entry without 'match' is the default.",
   "agents": [
-    {
-      "id": "claude",
-      "match": "path[d^=\"m50.228 170.321\"]",
-      "sprites": {
-        "working": "brachiosaurus",
-        "asking": "brachiosaurus-asking",
-        "waiting": "brachiosaurus-waiting",
-        "failed": "brachiosaurus-failed",
-        "sleeping": "brachiosaurus-sleeping"
-      }
-    },
-    {
-      "id": "antigravity",
-      "match": "svg[viewBox=\"0 0 128 128\"] > image",
-      "sprites": {
-        "working": "pterodactyl",
-        "asking": "pterodactyl-asking",
-        "waiting": "pterodactyl-waiting",
-        "failed": "pterodactyl-failed",
-        "sleeping": "pterodactyl-sleeping"
-      }
-    },
-    {
-      "id": "pi",
-      "match": "svg[viewBox=\"165.29 165.29 469.43 469.43\"]",
-      "sprites": {
-        "working": "ankylosaurus",
-        "asking": "ankylosaurus-asking",
-        "waiting": "ankylosaurus-waiting",
-        "failed": "ankylosaurus-failed",
-        "sleeping": "ankylosaurus-sleeping"
-      }
-    },
-    {
-      "id": "codex",
-      "match": "svg[viewBox=\"100 100 411 411\"]:not(.size-2)",
-      "sprites": {
-        "working": "stegosaurus",
-        "asking": "stegosaurus-asking",
-        "waiting": "stegosaurus-waiting",
-        "failed": "stegosaurus-failed",
-        "sleeping": "stegosaurus-sleeping"
-      }
-    },
-    {
-      "id": "default",
-      "sprites": {
-        "working": "trex",
-        "asking": "trex-asking",
-        "waiting": "trex-waiting",
-        "failed": "trex-failed",
-        "sleeping": "trex-sleeping"
-      }
-    }
-  ],
-  "scale": 1.5
+    { "id": "claude", "dino": "brachiosaurus", "color": "coral", "match": "path[d^=\"m50.228 170.321\"]" },
+    { "id": "antigravity", "dino": "pterodactyl", "color": "lavender", "match": "svg[viewBox=\"0 0 128 128\"] > image" },
+    { "id": "pi", "dino": "ankylosaurus", "color": "sand", "match": "svg[viewBox=\"165.29 165.29 469.43 469.43\"]" },
+    { "id": "codex", "dino": "stegosaurus", "color": "sky", "match": "svg[viewBox=\"100 100 411 411\"]:not(.size-2)" },
+    { "id": "opencode", "dino": "triceratops", "color": "berry", "match": "svg[viewBox=\"0 0 32 40\"]" },
+    { "id": "kiro", "dino": "parasaurolophus", "color": "teal", "match": "svg[viewBox=\"0 0 1200 1200\"]" },
+    { "id": "grok-build", "dino": "spinosaurus", "color": "gold", "match": "svg[viewBox=\"0 0 466.73 532.09\"]" },
+    { "id": "default", "dino": "trex", "color": "mint" }
+  ]
 }
