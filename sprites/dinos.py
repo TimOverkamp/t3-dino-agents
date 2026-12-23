@@ -9,7 +9,7 @@ WIDTH, HEIGHT, FRAMES = 36, 27, 6
 # state -> milliseconds per frame
 STATES = {"working": 260, "asking": 320, "waiting": 320, "failed": 380, "sleeping": 450}
 
-# dino -> the colorway it wears unless agents.json picks another
+# dino -> the colorway it wears in the README
 DINOS = {
     "brachiosaurus": "coral",
     "pterodactyl": "lavender",

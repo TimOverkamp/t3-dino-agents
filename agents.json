@@ -1,13 +1,13 @@
 {
-  "_comment": "Which dino each agent gets, and in which color. 'dino' and 'color' take any name from sprites/dinos.py; leave out 'color' for the dino's own. 'match' is a CSS selector for the agent's icon inside a sidebar row; the entry without 'match' is the default.",
+  "_comment": "The agents the installer asks about. 'match' is a CSS selector for the agent's icon inside a sidebar row; the entry without 'match' covers every other agent.",
   "agents": [
-    { "id": "claude", "dino": "brachiosaurus", "color": "coral", "match": "path[d^=\"m50.228 170.321\"]" },
-    { "id": "antigravity", "dino": "pterodactyl", "color": "lavender", "match": "svg[viewBox=\"0 0 128 128\"] > image" },
-    { "id": "pi", "dino": "ankylosaurus", "color": "sand", "match": "svg[viewBox=\"165.29 165.29 469.43 469.43\"]" },
-    { "id": "codex", "dino": "stegosaurus", "color": "sky", "match": "svg[viewBox=\"100 100 411 411\"]:not(.size-2)" },
-    { "id": "opencode", "dino": "triceratops", "color": "berry", "match": "svg[viewBox=\"0 0 32 40\"]" },
-    { "id": "kiro", "dino": "parasaurolophus", "color": "teal", "match": "svg[viewBox=\"0 0 1200 1200\"]" },
-    { "id": "grok-build", "dino": "spinosaurus", "color": "gold", "match": "svg[viewBox=\"0 0 466.73 532.09\"]" },
-    { "id": "default", "dino": "trex", "color": "mint" }
+    { "id": "claude", "name": "Claude", "match": "path[d^=\"m50.228 170.321\"]" },
+    { "id": "codex", "name": "Codex", "match": "svg[viewBox=\"100 100 411 411\"]:not(.size-2)" },
+    { "id": "antigravity", "name": "Antigravity", "match": "svg[viewBox=\"0 0 128 128\"] > image" },
+    { "id": "pi", "name": "Pi", "match": "svg[viewBox=\"165.29 165.29 469.43 469.43\"]" },
+    { "id": "opencode", "name": "OpenCode", "match": "svg[viewBox=\"0 0 32 40\"]" },
+    { "id": "kiro", "name": "Kiro", "match": "svg[viewBox=\"0 0 1200 1200\"]" },
+    { "id": "grok-build", "name": "Grok Build", "match": "svg[viewBox=\"0 0 466.73 532.09\"]" },
+    { "id": "other", "name": "Every other agent" }
   ]
 }
